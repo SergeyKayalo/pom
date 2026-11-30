@@ -1,0 +1,30 @@
+[project]
+name = "pom"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "playwright>=1.65.2",
+    "pytest>=9.2.0",
+    "selenium>=4.54.0",
+]
+
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]          # чтобы работали import'ы `from pages...`, `from components...`
+addopts = [
+    "-ra",                  # краткая сводка skip/xfail/error в конце
+    "-q",                   # компактный вывод
+    "--strict-markers",     # падать на неизвестных маркерах — ловит опечатки
+    "--strict-config",      # падать на неизвестных опциях в ini
+]
+markers = [
+    "smoke: быстрые проверки, запускать на каждый коммит",
+    "regression: полный регрессионный прогон",
+]
+
+[dependency-groups]
+dev = [
+    "pytest-playwright>=0.10.0",
+]
