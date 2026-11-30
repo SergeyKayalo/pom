@@ -7,7 +7,7 @@ class DisableButtonPage(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
         # Инициализация локаторов
-        self.submit_btn = page.locator("#click-id-submit")
+        self.submit_btn = page.locator("#submit-id-submit")
         self.state_select = page.locator("#id_select_state")
         self.result_text = page.locator("#result-text")
 
@@ -15,6 +15,6 @@ class DisableButtonPage(BasePage):
     def submit(self):
         self.submit_btn.click()
 
-    def select_click_btn_state(self, state: str):
+    def select_state(self, state: str):
         self.state_select.select_option(state)
 
